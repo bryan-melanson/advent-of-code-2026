@@ -3,7 +3,7 @@ from part2 import part2
 import time
 
 test1_val = 16
-test2_val = 0
+test2_val = 32
 
 if part1("data/test1") == test1_val:
     start_time = time.time()

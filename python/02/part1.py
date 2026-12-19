@@ -1,19 +1,15 @@
 def part1(x):
-    total = -1
-    idx = 0
-
-    pattern = list(enumerate("roygbv"))
+    total = 0
+    pattern = "roygbv"
+    lookup = {ch: idx for idx, ch in enumerate(pattern)}
 
     with open(x, "r") as f:
-        text = f.read().replace("\n", "")
+        line = f.read().strip()
 
-    it = iter(text)
-
-    while (ch := next(it, None)) is not None:
-        print(ch)
-        print(pattern)
-        if ch in pattern:
-            print(ch)
-            print(ch, pattern[ch])
-
+    idx = 0
+    for c in line:
+        if c in lookup:
+            dist = (lookup[c] - idx) % len(pattern) or len(pattern)
+            total += dist
+            idx = lookup[c]
     return total
